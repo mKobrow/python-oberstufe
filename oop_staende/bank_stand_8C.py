@@ -181,15 +181,6 @@ class Bank:
                 return konto
         return None
 
-    def konto_aufloesen(self, kontonummer):
-        konto = self.konto_suchen(kontonummer)
-        if konto is None:
-            print("Kein Konto mit dieser Nummer.")
-        elif konto.get_kontostand() != 0:
-            print("Auflösung abgelehnt: Der Kontostand muss 0 € betragen.")
-        else:
-            self.__konten.remove(konto)
-
     def konten_von(self, kunde):
         ergebnis = []
         for konto in self.__konten:
