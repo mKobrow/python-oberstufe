@@ -154,23 +154,3 @@ class Mediathek:
             print("Ausgeliehen:", medium.info(), "– zurück bis Tag", ausleihe.rueckgabetag())
 
     # TODO Aufgabe 10.7 (Erweiterung): ausleihe_suchen(inventarnummer) und rueckgabe(inventarnummer, tag)
-
-
-# Testablauf (Tage werden als Tag des Jahres gezählt: 1 bis 365)
-mediathek = Mediathek("Mediathek am Warnowufer")
-mediathek.medium_hinzufuegen(Buch(1001, "Der Schimmelreiter", 1888, "Theodor Storm", 160))
-mediathek.medium_hinzufuegen(Buch(1002, "Python für Einsteiger", 2025, "M. Weber", 412))
-mediathek.medium_hinzufuegen(DVD(2001, "Die Ostsee von oben", 2023, 90, 0))
-# mediathek.medium_hinzufuegen(Hoerbuch(3001, "Der Schimmelreiter", 2019, "Ulrich Noethen", 245))  # nach 10.3
-mediathek.mitglied_aufnehmen(Mitglied(501, "Mia Krüger"))
-mediathek.mitglied_aufnehmen(Mitglied(502, "Paul Brandt"))
-
-# nach 10.4:
-# for medium in mediathek.titel_suchen("schimmel"):
-#     print("Treffer:", medium.info())
-mediathek.ausleihen(1001, 501, 40)
-mediathek.ausleihen(2001, 501, 40)
-mediathek.ausleihen(2001, 502, 41)
-# nach 10.7:
-# mediathek.rueckgabe(2001, 52)
-# mediathek.rueckgabe(1001, 60)

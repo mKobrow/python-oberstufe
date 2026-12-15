@@ -75,15 +75,3 @@ class Konto:
         for buchung in self.buchungen:
             print(buchung, "€")
         print("Kontostand:", self.kontostand, "€")
-
-
-# Testablauf aus Aufgabe 2.3
-kunde1 = Kunde(4711, "Lehmann", "Jan", "14.05.1988")
-konto1 = Konto(987654321, "1234")
-konto2 = Konto(65193275, "0815")
-konto1.einzahlen(2020)
-konto2.einzahlen(340)
-konto1.abheben(50)
-konto1.ueberweisen(120, konto2)
-konto1.abheben(2400)
-konto1.auszug_drucken()

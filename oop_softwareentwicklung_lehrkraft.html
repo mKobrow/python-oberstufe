@@ -585,7 +585,7 @@ bearbeiten. Anschließend Variablen speichern Referenzen (vor <code>c = a</code>
 
 <section class="kap" id="k5"><div class="kaphead"><div class="knr">5</div><div><h3>Datenkapselung</h3><div class="meta">GK 2 Std. (90 min) · LK 3 Std. (135 min)</div></div></div><table class="plan ablauf"><tr><th>Phase</th><th>GK<br>min</th><th>LK<br>min</th><th>GK<br>Std.</th><th>LK<br>Std.</th><th>Inhalt</th></tr><tr class="ph-I"><td><span class="inschild">Input</span><br><strong>Teil 4: Einstieg</strong></td><td>8</td><td>8</td><td class="std">1</td><td class="std">1</td><td><a href="oop_praesentation.html#kapselung">Präsentation Teil 4</a>, Titel und „Drei Teams, ein Konto“: Anknüpfen an <em>Ein Problem bleibt</em>; drei Programme ändern den Kontostand direkt. Nicht auflösen.</td></tr><tr class="ph-E"><td><strong>Etappe 5.A (1)</strong></td><td>10</td><td>10</td><td class="std">1</td><td class="std">1</td><td>Aufgabe 5.1 (Partnerarbeit möglich).</td></tr><tr class="ph-I"><td><span class="inschild">Input</span><br><strong>Teil 4: Datenkapselung</strong></td><td>12</td><td>12</td><td class="std">1</td><td class="std">1</td><td><a href="oop_praesentation.html#privat">Präsentation Teil 4</a> ab „Die Prüfung gehört in die Klasse“: Kapsel-Bild, private Attribute in Python, <code>-</code>/<code>+</code> im Klassendiagramm, get/set mit Prüfung am Beispiel <code>Kunde</code>, Merke-Folie. Kurz an 5.1c anknüpfen.</td></tr><tr class="ph-E"><td><strong>Etappe 5.A (2)</strong></td><td>10</td><td>15</td><td class="std">1</td><td class="std">1</td><td>Aufgabe 5.2 mit dem eigenen <code>bank.py</code> oder Code-Stand 4.D.</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>Sicherung 5.A</strong></td><td>5</td><td>5</td><td class="std">1</td><td class="std">2</td><td><p><strong>Form:</strong> Kurz im Plenum: 5.2c am Board vorführen (altes Automatenprogramm scheitert mit <code>AttributeError</code>).</p><p><strong>Leitfragen:</strong></p><ul><li>Warum ist die Fehlermeldung in 5.2c ein Erfolg?</li><li>Wie muss der Automat jetzt programmiert werden?</li></ul><p><strong>Ergebnis:</strong> Fremde Programme kommen nur noch über Methoden an den Kontostand – die Prüfung in <code>abheben</code> lässt sich nicht mehr umgehen.</p><p><strong>Stolpersteine:</strong> In einer Methode wurde <code>self.__</code> vergessen – der Fehler zeigt sich erst beim Aufruf (oft <code>auszug_drucken</code>); <code>__</code> auch in der Parameterliste ergänzt.</p><p><strong>Glossar/Hefter:</strong> Definitionen <em>Datenkapselung</em> und <em>Sichtbarkeit</em></p></td></tr><tr class="ph-E"><td><strong>Etappe 5.B</strong></td><td>35</td><td>70</td><td class="std">2</td><td class="std">2–3</td><td>Aufgaben 5.3 bis 5.5; Erweiterungen 5.6, 5.7 (LK verbindlich). Werkzeug-Tipp Klassen-Modellierer kurz zeigen, wenn Zeit ist.</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>Sicherung 5.B</strong></td><td>10</td><td>15</td><td class="std">2</td><td class="std">3</td><td><p><strong>Form:</strong> Tabelle 5.3 gemeinsam, Klassendiagramm mit der Folie <a href="oop_praesentation.html#sicherung-5b">Sicherung 5.B</a> abgleichen, 5.5 live vorführen, Kurz-Check-Karten. Danach <strong>Code-Stand 5</strong> verteilen.</p><p><strong>Leitfragen:</strong></p><ul><li>Warum gibt es kein <code>set_kontostand</code> und kein <code>get_pin</code>?</li><li>Warum meldet <code>konto1.__kontostand = 5</code> keinen Fehler?</li><li>LK: Warum regeln Sichtbarkeiten nicht, <em>wer</em> eine öffentliche Methode aufruft? (5.7c)</li></ul><p><strong>Ergebnis:</strong> Attribute privat, Methoden öffentlich; get und set nur gezielt, set-Methoden prüfen. Gekapseltes Klassendiagramm von <code>Konto</code> (und <code>Kunde</code>).</p><p><strong>Stolpersteine:</strong> Zu jedem Attribut get und set „sicherheitshalber“; <code>set_pin</code> mit einer Zahl aufgerufen (<code>len</code> erzeugt einen <code>TypeError</code>); Python-Privatheit wird für absoluten Schutz gehalten.</p><p><strong>Glossar/Hefter:</strong> Gekapseltes Klassendiagramm von <code>Konto</code></p></td></tr></table></section>
 
-<section class="kap" id="k6"><div class="kaphead"><div class="knr">6</div><div><h3>Die Bank verwaltet Konten</h3><div class="meta">GK 3 Std. (135 min) · LK 4 Std. (180 min)</div></div></div><table class="plan ablauf"><tr><th>Phase</th><th>GK<br>min</th><th>LK<br>min</th><th>GK<br>Std.</th><th>LK<br>Std.</th><th>Inhalt</th></tr><tr class="ph-I"><td><span class="inschild">Input</span><br><strong>Teil 5: Referenzattribut</strong></td><td>10</td><td>10</td><td class="std">1</td><td class="std">1</td><td><a href="oop_praesentation.html#listen">Präsentation Teil 5</a> bis „Arbeitsauftrag Etappe 6.A“: Rückblick auf das Klassendiagramm (Inhaber fehlt im Code), Referenzattribut, Objektdiagramm mit zwei Konten eines Kunden, Kurzfrage <em>konto3.inhaber_nennen()</em>.</td></tr><tr class="ph-E"><td><strong>Etappe 6.A</strong></td><td>30</td><td>35</td><td class="std">1</td><td class="std">1</td><td>Aufgaben 6.1 (mit Code-Stand 5), 6.2; Erweiterung 6.3 (LK verbindlich).</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>Sicherung 6.A</strong></td><td>10</td><td>10</td><td class="std">1</td><td class="std">1</td><td><p><strong>Form:</strong> Schülerdiagramm zu 6.2 unter der Dokumentenkamera, dann <a href="oop_praesentation.html#sicherung-6a">Sicherungsfolie 6.A</a>. 6.1 nur kurz: Läuft der Testablauf?</p><p><strong>Leitfragen:</strong></p><ul><li>Wie viele Kunde-Objekte gibt es?</li><li>Warum muss der Name nicht bei jedem Konto geändert werden?</li><li>LK: Wie findet man alle Konten eines Kunden? (6.3)</li></ul><p><strong>Ergebnis:</strong> Assoziation = Referenzattribut; Nachrichten über die Referenz. Die Frage aus 6.3 („Wer kennt alle Konten?“) leitet zur Bank über.</p><p><strong>Stolpersteine:</strong> Kunde im Objektdiagramm doppelt gezeichnet; <code>kunde1</code> nach <code>konto1</code> erzeugt (<code>NameError</code>); Name des Inhabers als Text im Konto gespeichert.</p><p><strong>Glossar/Hefter:</strong> Definition <em>Referenzattribut</em></p></td></tr><tr class="ph-I"><td><span class="inschild">Input</span><br><strong>Teil 5: Objekte in Listen</strong></td><td>15</td><td>15</td><td class="std">1–2</td><td class="std">2</td><td><a href="oop_praesentation.html#liste">Präsentation Teil 5</a> ab „Viele Kunden – eine Liste“: Liste statt vieler Attribute, hinzufügen und durchlaufen, suchen mit <code>return</code>/<code>None</code>, Listen im Objekt- und Klassendiagramm, <code>help(list)</code> kurz live.</td></tr><tr class="ph-E"><td><strong>Etappe 6.B</strong></td><td>55</td><td>60</td><td class="std">2–3</td><td class="std">2–3</td><td>Aufgaben 6.4 bis 6.7; Erweiterungen 6.8, 6.9 (LK verbindlich). Bei Zeitknappheit im GK 6.7 als Hausaufgabe.</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>Sicherung 6.B</strong></td><td>15</td><td>15</td><td class="std">3</td><td class="std">3</td><td><p><strong>Form:</strong> Objektdiagramm 6.6 gemeinsam, Abgleich mit <a href="oop_praesentation.html#sicherung-6b">Sicherungsfolie 6.B</a>. 6.5c als Vorhersage: Was liefert die Suche mit <code>else: return None</code> für konto2? Danach <strong>Code-Stand 6</strong> verteilen.</p><p><strong>Leitfragen:</strong></p><ul><li>Warum ist die Liste ein eigenes Objekt?</li><li>Warum steht <code>return None</code> nach der Schleife?</li><li>Welche Nachrichten schickt die Bank bei <code>gesamtbestand()</code>?</li></ul><p><strong>Ergebnis:</strong> Multiplizität * → Liste mit Referenzen; Muster Hinzufügen, Durchlaufen, Summieren, Suchen. Die Nachrichtenfolge aus 6.6b wird in Baustein 7 zum Sequenzdiagramm.</p><p><strong>Stolpersteine:</strong> Summe ohne Startwert; <code>konto.kontostand</code> statt <code>get_kontostand()</code>; <code>return None</code> im <code>else</code>; <code>==</code> statt <code>is</code> beim Vergleich von Objekten (6.9).</p><p><strong>Glossar/Hefter:</strong> Definitionen <em>Objekte in Listen</em> und <em>None</em></p></td></tr><tr class="ph-I"><td><span class="inschild">Input</span><br><strong>LK: Teil 5 Aggregation</strong></td><td>–</td><td>8</td><td class="std">–</td><td class="std">4</td><td><a href="oop_praesentation.html#aggregation">Folie Aggregation</a>: Ganzes–Teile, Raute am Ganzen, im Code wie Assoziation. Kurzfragen Mannschaft/Spieler und Konto/Kunde.</td></tr><tr class="ph-E"><td><strong>LK: Etappe 6.C</strong></td><td>–</td><td>22</td><td class="std">–</td><td class="std">4</td><td>Aufgaben 6.10, 6.11.</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>LK: Sicherung 6.C</strong></td><td>–</td><td>5</td><td class="std">–</td><td class="std">4</td><td><p><strong>Form:</strong> <a href="oop_praesentation.html#sicherung-6c">Sicherungsfolie 6.C</a>: Entscheidungen aus 6.10 aufdecken, Diagramm 6.11 abgleichen.</p><p><strong>Leitfragen:</strong></p><ul><li>Woran erkennt man eine Ganzes-Teile-Beziehung?</li><li>Warum ändert sich der Code nicht?</li></ul><p><strong>Ergebnis:</strong> Aggregation als Spezialisierung der Assoziation; Bank aggregiert Konten und Kunden. Komposition ist nicht verlangt.</p><p><strong>Stolpersteine:</strong> Jede Assoziation mit * wird für eine Aggregation gehalten; Raute am falschen Ende.</p><p><strong>Glossar/Hefter:</strong> Definition <em>Aggregation</em></p></td></tr></table></section>
+<section class="kap" id="k6"><div class="kaphead"><div class="knr">6</div><div><h3>Die Bank verwaltet Konten</h3><div class="meta">GK 3 Std. (135 min) · LK 4 Std. (180 min)</div></div></div><table class="plan ablauf"><tr><th>Phase</th><th>GK<br>min</th><th>LK<br>min</th><th>GK<br>Std.</th><th>LK<br>Std.</th><th>Inhalt</th></tr><tr class="ph-I"><td><span class="inschild">Input</span><br><strong>Teil 5: Referenzattribut</strong></td><td>10</td><td>10</td><td class="std">1</td><td class="std">1</td><td><a href="oop_praesentation.html#listen">Präsentation Teil 5</a> bis „Arbeitsauftrag Etappe 6.A“: Rückblick auf das Klassendiagramm (Inhaber fehlt im Code), Referenzattribut, Objektdiagramm mit zwei Konten eines Kunden, Kurzfrage <em>konto3.inhaber_nennen()</em>.</td></tr><tr class="ph-E"><td><strong>Etappe 6.A</strong></td><td>30</td><td>35</td><td class="std">1</td><td class="std">1</td><td>Aufgaben 6.1 (mit Code-Stand 5), 6.2; Erweiterung 6.3 (LK verbindlich).</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>Sicherung 6.A</strong></td><td>10</td><td>10</td><td class="std">1</td><td class="std">1</td><td><p><strong>Form:</strong> Schülerdiagramm zu 6.2 unter der Dokumentenkamera, dann <a href="oop_praesentation.html#sicherung-6a">Sicherungsfolie 6.A</a>. 6.1 nur kurz: Zeigt der Kontoauszug den Inhaber?</p><p><strong>Leitfragen:</strong></p><ul><li>Wie viele Kunde-Objekte gibt es?</li><li>Warum muss der Name nicht bei jedem Konto geändert werden?</li><li>LK: Wie findet man alle Konten eines Kunden? (6.3)</li></ul><p><strong>Ergebnis:</strong> Assoziation = Referenzattribut; Nachrichten über die Referenz. Die Frage aus 6.3 („Wer kennt alle Konten?“) leitet zur Bank über.</p><p><strong>Stolpersteine:</strong> Kunde im Objektdiagramm doppelt gezeichnet; <code>kunde1</code> nach <code>konto1</code> erzeugt (<code>NameError</code>); Name des Inhabers als Text im Konto gespeichert.</p><p><strong>Glossar/Hefter:</strong> Definition <em>Referenzattribut</em></p></td></tr><tr class="ph-I"><td><span class="inschild">Input</span><br><strong>Teil 5: Objekte in Listen</strong></td><td>15</td><td>15</td><td class="std">1–2</td><td class="std">2</td><td><a href="oop_praesentation.html#liste">Präsentation Teil 5</a> ab „Viele Kunden – eine Liste“: Liste statt vieler Attribute, hinzufügen und durchlaufen, suchen mit <code>return</code>/<code>None</code>, Listen im Objekt- und Klassendiagramm, <code>help(list)</code> kurz live.</td></tr><tr class="ph-E"><td><strong>Etappe 6.B</strong></td><td>55</td><td>60</td><td class="std">2–3</td><td class="std">2–3</td><td>Aufgaben 6.4 bis 6.7; Erweiterungen 6.8, 6.9 (LK verbindlich). Bei Zeitknappheit im GK 6.7 als Hausaufgabe.</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>Sicherung 6.B</strong></td><td>15</td><td>15</td><td class="std">3</td><td class="std">3</td><td><p><strong>Form:</strong> Objektdiagramm 6.6 gemeinsam, Abgleich mit <a href="oop_praesentation.html#sicherung-6b">Sicherungsfolie 6.B</a>. 6.5c als Vorhersage: Was liefert die Suche mit <code>else: return None</code> für konto2? Danach <strong>Code-Stand 6</strong> verteilen.</p><p><strong>Leitfragen:</strong></p><ul><li>Warum ist die Liste ein eigenes Objekt?</li><li>Warum steht <code>return None</code> nach der Schleife?</li><li>Welche Nachrichten schickt die Bank bei <code>gesamtbestand()</code>?</li></ul><p><strong>Ergebnis:</strong> Multiplizität * → Liste mit Referenzen; Muster Hinzufügen, Durchlaufen, Summieren, Suchen. Die Nachrichtenfolge aus 6.6b wird in Baustein 7 zum Sequenzdiagramm.</p><p><strong>Stolpersteine:</strong> Summe ohne Startwert; <code>konto.kontostand</code> statt <code>get_kontostand()</code>; <code>return None</code> im <code>else</code>; <code>==</code> statt <code>is</code> beim Vergleich von Objekten (6.9).</p><p><strong>Glossar/Hefter:</strong> Definitionen <em>Objekte in Listen</em> und <em>None</em></p></td></tr><tr class="ph-I"><td><span class="inschild">Input</span><br><strong>LK: Teil 5 Aggregation</strong></td><td>–</td><td>8</td><td class="std">–</td><td class="std">4</td><td><a href="oop_praesentation.html#aggregation">Folie Aggregation</a>: Ganzes–Teile, Raute am Ganzen, im Code wie Assoziation. Kurzfragen Mannschaft/Spieler und Konto/Kunde.</td></tr><tr class="ph-E"><td><strong>LK: Etappe 6.C</strong></td><td>–</td><td>22</td><td class="std">–</td><td class="std">4</td><td>Aufgaben 6.10, 6.11.</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>LK: Sicherung 6.C</strong></td><td>–</td><td>5</td><td class="std">–</td><td class="std">4</td><td><p><strong>Form:</strong> <a href="oop_praesentation.html#sicherung-6c">Sicherungsfolie 6.C</a>: Entscheidungen aus 6.10 aufdecken, Diagramm 6.11 abgleichen.</p><p><strong>Leitfragen:</strong></p><ul><li>Woran erkennt man eine Ganzes-Teile-Beziehung?</li><li>Warum ändert sich der Code nicht?</li></ul><p><strong>Ergebnis:</strong> Aggregation als Spezialisierung der Assoziation; Bank aggregiert Konten und Kunden. Komposition ist nicht verlangt.</p><p><strong>Stolpersteine:</strong> Jede Assoziation mit * wird für eine Aggregation gehalten; Raute am falschen Ende.</p><p><strong>Glossar/Hefter:</strong> Definition <em>Aggregation</em></p></td></tr></table></section>
 <section class="kap" id="k7"><div class="kaphead"><div class="knr">7</div><div><h3>Sequenzdiagramme</h3><div class="meta">GK 2 Std. (90 min) · LK 2 Std. (90 min)</div></div></div><table class="plan ablauf"><tr><th>Phase</th><th>GK<br>min</th><th>LK<br>min</th><th>GK<br>Std.</th><th>LK<br>Std.</th><th>Inhalt</th></tr><tr class="ph-I"><td><span class="inschild">Input</span><br><strong>Teil 6: Sequenzdiagramme</strong></td><td>15</td><td>15</td><td class="std">1</td><td class="std">1</td><td><a href="oop_praesentation.html#sequenz">Präsentation Teil 6</a>: Was das Objektdiagramm nicht zeigt, Notation am Beispiel <code>auszug_drucken()</code> (Elemente nacheinander aufdecken), Regeln vom Code zum Diagramm mit Kurzfragen.</td></tr><tr class="ph-E"><td><strong>Etappe 7.A</strong></td><td>20</td><td>20</td><td class="std">1</td><td class="std">1</td><td>Aufgaben 7.1, 7.2.</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>Sicherung 7.A</strong></td><td>10</td><td>10</td><td class="std">1</td><td class="std">1</td><td><p><strong>Form:</strong> 7.1c im Plenum, dann 7.2a mit <a href="oop_praesentation.html#sicherung-7a">Sicherungsfolie 7.A</a> abgleichen; 7.2b mündlich.</p><p><strong>Leitfragen:</strong></p><ul><li>Warum drei Pfeile, obwohl <code>get_kontostand()</code> einmal im Code steht?</li><li>Warum bekommt konto3 keine Nachricht?</li></ul><p><strong>Ergebnis:</strong> Schleife → wiederholte Pfeile; <code>return</code> beendet die Folge.</p><p><strong>Stolpersteine:</strong> Rückgaben fehlen oder zeigen in die falsche Richtung; Lebenslinien ohne Unterstrich im Kopf.</p><p><strong>Glossar/Hefter:</strong> Definition <em>Sequenzdiagramm</em></p></td></tr><tr class="ph-E"><td><strong>Etappe 7.B</strong></td><td>35</td><td>35</td><td class="std">1–2</td><td class="std">1–2</td><td>Aufgaben 7.3 bis 7.5; Erweiterung 7.6 (LK verbindlich).</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>Sicherung 7.B</strong></td><td>10</td><td>10</td><td class="std">2</td><td class="std">2</td><td><p><strong>Form:</strong> 7.4 mit <a href="oop_praesentation.html#sicherung-7b">Sicherungsfolie 7.B</a>; 7.5 live vorführen (Geld verschwindet). Danach <strong>Code-Stand 7</strong> verteilen.</p><p><strong>Leitfragen:</strong></p><ul><li>Welche Zeilen von <code>Konto.ueberweisen</code> werden zu Pfeilen?</li><li>Warum hat konto1 bei 7.5 Geld verloren?</li></ul><p><strong>Ergebnis:</strong> Verzweigung → Pfeil nur in einem Fall. Erst prüfen, dann handeln – ein Argument für die Prüfung in <code>Bank.ueberweisen</code>.</p><p><strong>Stolpersteine:</strong> Rechnungen mit eigenen Attributen als Nachricht gezeichnet; bei 3000&nbsp;€ trotzdem <code>einzahlen</code> eingetragen.</p><p><strong>Glossar/Hefter:</strong> –</p></td></tr></table></section>
 <section class="kap" id="k8"><div class="kaphead"><div class="knr">8</div><div><h3>Vererbung</h3><div class="meta">GK 3 Std. (135 min) · LK 6 Std. (270 min)</div></div></div><table class="plan ablauf"><tr><th>Phase</th><th>GK<br>min</th><th>LK<br>min</th><th>GK<br>Std.</th><th>LK<br>Std.</th><th>Inhalt</th></tr><tr class="ph-I"><td><span class="inschild">Input</span><br><strong>Teil 7: Vererbung</strong></td><td>15</td><td>15</td><td class="std">1</td><td class="std">1</td><td><a href="oop_praesentation.html#vererbung">Präsentation Teil 7</a>: zwei neue Kontoarten (Ideen sammeln, Karten aufdecken), Kunde/Geschäftskunde, „ist ein“-Test, Vererbung in Python, privat bleibt privat. Anforderung V3 auf der Kursseite gemeinsam lesen.</td></tr><tr class="ph-E"><td><strong>Etappe 8.A</strong></td><td>30</td><td>25</td><td class="std">1</td><td class="std">1</td><td>Aufgaben 8.1, 8.2; Erweiterung 8.3 (LK verbindlich).</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>Sicherung 8.A</strong></td><td>10</td><td>10</td><td class="std">1–2</td><td class="std">1–2</td><td><p><strong>Form:</strong> <a href="oop_praesentation.html#sicherung-8a">Sicherungsfolie 8.A</a> mit Klickkarten; 8.2 per Handzeichen, Begründungen einfordern.</p><p><strong>Leitfragen:</strong></p><ul><li>Welche Attribute hat ein Sparkonto-Objekt?</li><li>Warum geht <code>konto1.gebuehr_abbuchen()</code> nicht?</li><li>8.2g: Ist jeder Mitarbeiter ein Kunde?</li></ul><p><strong>Ergebnis:</strong> Unterklasse erbt alles, ergänzt Neues; Vererbung gilt nur nach unten; „ist ein“ vs. „hat ein“.</p><p><strong>Stolpersteine:</strong> Das Sparkonto bekommt keine geerbten Attribute zugeschrieben; Pfeilrichtung (zur Oberklasse) verwechselt.</p><p><strong>Glossar/Hefter:</strong> Definitionen <em>Vererbung</em>, <em>Oberklasse und Unterklasse</em></p></td></tr><tr class="ph-E"><td><strong>Etappe 8.B</strong></td><td>65</td><td>70</td><td class="std">2–3</td><td class="std">2–3</td><td>Aufgaben 8.4 bis 8.6 mit Code-Stand 7; Erweiterung 8.7 (LK verbindlich).</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>Sicherung 8.B</strong></td><td>15</td><td>15</td><td class="std">3</td><td class="std">3</td><td><p><strong>Form:</strong> 8.5 live vorführen (<code>_Sparkonto__kontostand</code>), dann <a href="oop_praesentation.html#sicherung-8b">Sicherungsfolie 8.B</a>. Danach <strong>Code-Stand 8</strong> verteilen.</p><p><strong>Leitfragen:</strong></p><ul><li>Warum <code>self.einzahlen(zinsen)</code> statt direkt rechnen?</li><li>Warum funktioniert die Bank unverändert mit beiden Kontoarten?</li></ul><p><strong>Ergebnis:</strong> <code>super().__init__</code>, geerbte Methoden mit <code>self.</code>; Kapselung gilt auch für Unterklassen.</p><p><strong>Stolpersteine:</strong> <code>super().__init__</code> vergessen (dann fehlen alle geerbten Attribute); <code>self</code> in der Parameterliste von <code>super().__init__(self, …)</code>; Dispo direkt gesetzt.</p><p><strong>Glossar/Hefter:</strong> –</p></td></tr><tr class="ph-I"><td><span class="inschild">Input</span><br><strong>LK: Teil 8 Polymorphie</strong></td><td>–</td><td>15</td><td class="std">–</td><td class="std">4</td><td><a href="oop_praesentation.html#polymorphie">Präsentation Teil 8</a>: Überschreiben (<code>anrede</code>), Erweitern (<code>daten_drucken</code>), Schleife mit verschiedenen Kunden (Vorhersage!), Darstellung im Klassendiagramm.</td></tr><tr class="ph-E"><td><strong>LK: Etappe 8.C</strong></td><td>–</td><td>95</td><td class="std">–</td><td class="std">4–6</td><td>Aufgaben 8.8 bis 8.11; Erweiterung 8.12.</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>LK: Sicherung 8.C</strong></td><td>–</td><td>25</td><td class="std">–</td><td class="std">6</td><td><p><strong>Form:</strong> Vorhersage 8.11 sammeln, dann <a href="oop_praesentation.html#sicherung-8c">Sicherungsfolie 8.C</a>; 8.9c diskutieren; Sequenzdiagramm 8.12 auf der Folge-Folie. Danach <strong>Code-Stand 8C</strong> verteilen.</p><p><strong>Leitfragen:</strong></p><ul><li>Warum gibt <code>Konto.auszug_drucken</code> „Sparkonto“ aus? (8.8c)</li><li>Warum greift das Limit bei Überweisungen nicht? (8.9c)</li><li>Woran erkennt man Polymorphie im Sequenzdiagramm?</li></ul><p><strong>Ergebnis:</strong> Überschreiben ersetzt, <code>super()</code> erweitert; welche Methode läuft, entscheidet die Klasse des Objekts zur Laufzeit.</p><p><strong>Stolpersteine:</strong> Reihenfolge in <code>monatsabschluss</code> (erst super, dann Zinsen → falscher Kontostand in der Mitteilung); Endlosrekursion durch <code>self.abheben</code> statt <code>super().abheben</code>.</p><p><strong>Glossar/Hefter:</strong> Definitionen <em>Überschreiben und Erweitern</em>, <em>Polymorphie</em></p></td></tr></table></section>
 <section class="kap" id="k9"><div class="kaphead"><div class="knr">9</div><div><h3>Daten dauerhaft speichern</h3><div class="meta">GK 2 Std. (90 min) · LK 2 Std. (90 min)</div></div></div><table class="plan ablauf"><tr><th>Phase</th><th>GK<br>min</th><th>LK<br>min</th><th>GK<br>Std.</th><th>LK<br>Std.</th><th>Inhalt</th></tr><tr class="ph-I"><td><span class="inschild">Input</span><br><strong>Teil 9: Dateien</strong></td><td>12</td><td>12</td><td class="std">1</td><td class="std">1</td><td><a href="oop_praesentation.html#dateien">Präsentation Teil 9</a>: Objekte leben im Arbeitsspeicher, Objekt → Zeile (<code>als_zeile</code> an Kunde), schreiben mit <code>with open</code>, lesen mit <code>strip</code>/<code>split</code>. Datei im Editor öffnen und zeigen.</td></tr><tr class="ph-E"><td><strong>Etappe 9.A</strong></td><td>23</td><td>23</td><td class="std">1</td><td class="std">1</td><td>Aufgaben 9.1 bis 9.3 mit Code-Stand 8.</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>Sicherung 9.A</strong></td><td>10</td><td>10</td><td class="std">1</td><td class="std">1</td><td><p><strong>Form:</strong> Datei <code>konten.txt</code> einer Gruppe zeigen; 9.2b und c im Gespräch.</p><p><strong>Leitfragen:</strong></p><ul><li>Warum macht das Konto seine Zeile selbst?</li><li>Warum steht nur die Kundennummer in der Zeile?</li></ul><p><strong>Ergebnis:</strong> Verantwortung beim Objekt (Kapselung); Kundennummer als Schlüssel – Verbindung zum Fremdschlüssel in Datenbanken.</p><p><strong>Stolpersteine:</strong> <code>TypeError</code> bei <code>"…" + zahl</code>; <code>\n</code> vergessen (alles in einer Zeile); Datei im falschen Ordner gesucht.</p><p><strong>Glossar/Hefter:</strong> Definition <em>Dauerhafte Datenspeicherung</em></p></td></tr><tr class="ph-E"><td><strong>Etappe 9.B</strong></td><td>35</td><td>35</td><td class="std">2</td><td class="std">2</td><td>Aufgaben 9.4, 9.5; Erweiterung 9.6 (LK verbindlich).</td></tr><tr class="ph-S"><td><span class="stschild">Stopp</span><br><strong>Sicherung 9.B</strong></td><td>10</td><td>10</td><td class="std">2</td><td class="std">2</td><td><p><strong>Form:</strong> <a href="oop_praesentation.html#sicherung-9">Sicherungsfolie 9</a>; Ergebnisse aus 9.5c sammeln. Danach <strong>Code-Stand 9</strong> verteilen.</p><p><strong>Leitfragen:</strong></p><ul><li>Was geht beim Speichern und Laden verloren?</li><li>LK: Warum zuerst die Kunden laden?</li></ul><p><strong>Ergebnis:</strong> Speichern = Objekt → Text, Laden = Text → neues Objekt; Grenzen des einfachen Dateiformats. Ausblick: Datenbanken.</p><p><strong>Stolpersteine:</strong> Zahlen nicht zurückgewandelt (<code>"2020.0" + …</code>); Kontostand über den Konstruktor gesetzt; negative Beträge an <code>abheben</code> übergeben.</p><p><strong>Glossar/Hefter:</strong> –</p></td></tr></table></section>
@@ -1031,19 +1031,7 @@ class Konto:
         print("Kontoauszug für Konto", self.kontonummer)
         for buchung in self.buchungen:
             print(buchung, "€")
-        print("Kontostand:", self.kontostand, "€")
-
-
-# Testablauf aus Aufgabe 2.3
-kunde1 = Kunde(4711, "Lehmann", "Jan", "14.05.1988")
-konto1 = Konto(987654321, "1234")
-konto2 = Konto(65193275, "0815")
-konto1.einzahlen(2020)
-konto2.einzahlen(340)
-konto1.abheben(50)
-konto1.ueberweisen(120, konto2)
-konto1.abheben(2400)
-konto1.auszug_drucken()</pre></div>
+        print("Kontostand:", self.kontostand, "€")</pre></div>
 <h4 style="margin:18px 0 4px">Stand nach Abschluss Baustein 5 (Sicherung 5.B, <code>oop_staende/bank_stand_5.py</code>)</h4><div class="codebox"><pre class="hl"># bank.py – Stand nach Abschluss von Baustein 5 (Datenkapselung)
 class Kunde:
     def __init__(self, kundennummer, name, vorname, geburtsdatum):
@@ -1129,19 +1117,7 @@ class Konto:
         print("Kontoauszug für Konto", self.__kontonummer)
         for buchung in self.__buchungen:
             print(buchung, "€")
-        print("Kontostand:", self.__kontostand, "€")
-
-
-# Testablauf aus Aufgabe 2.3
-kunde1 = Kunde(4711, "Lehmann", "Jan", "14.05.1988")
-konto1 = Konto(987654321, "1234")
-konto2 = Konto(65193275, "0815")
-konto1.einzahlen(2020)
-konto2.einzahlen(340)
-konto1.abheben(50)
-konto1.ueberweisen(120, konto2)
-konto1.abheben(2400)
-konto1.auszug_drucken()</pre></div><h4 style="margin:18px 0 4px">Stand nach Sicherung 6.B (<code>oop_staende/bank_stand_6.py</code>)</h4><div class="codebox"><pre class="hl"># bank.py – Stand nach Abschluss von Baustein 6 (Objekte in Listen verwalten)
+        print("Kontostand:", self.__kontostand, "€")</pre></div><h4 style="margin:18px 0 4px">Stand nach Sicherung 6.B (<code>oop_staende/bank_stand_6.py</code>)</h4><div class="codebox"><pre class="hl"># bank.py – Stand nach Abschluss von Baustein 6 (Objekte in Listen verwalten)
 class Kunde:
     def __init__(self, kundennummer, name, vorname, geburtsdatum):
         self.__kundennummer = kundennummer
@@ -1285,25 +1261,7 @@ class Bank:
         for konto in self.__konten:
             if konto.get_inhaber() is kunde:
                 ergebnis.append(konto)
-        return ergebnis
-
-
-# Testablauf
-bank = Bank("WarnowBank Rostock")
-kunde1 = Kunde(4711, "Lehmann", "Jan", "14.05.1988")
-kunde2 = Kunde(4712, "Schulz", "Anna", "02.11.1995")
-konto1 = Konto(987654321, "1234", kunde1)
-konto2 = Konto(65193275, "0815", kunde2)
-konto3 = Konto(30030030, "4711", kunde1)
-bank.konto_hinzufuegen(konto1)
-bank.konto_hinzufuegen(konto2)
-bank.konto_hinzufuegen(konto3)
-konto1.einzahlen(2020)
-konto2.einzahlen(340)
-konto1.ueberweisen(120, konto2)
-print("Anzahl Konten:", bank.anzahl_konten())
-print("Gesamtbestand:", bank.gesamtbestand(), "€")
-bank.konto_suchen(65193275).auszug_drucken()</pre></div><h4 style="margin:18px 0 4px">Stand nach Sicherung 7.B (<code>oop_staende/bank_stand_7.py</code>)</h4><div class="codebox"><pre class="hl"># bank.py – Stand nach Abschluss von Baustein 7 (Sequenzdiagramme)
+        return ergebnis</pre></div><h4 style="margin:18px 0 4px">Stand nach Sicherung 7.B (<code>oop_staende/bank_stand_7.py</code>)</h4><div class="codebox"><pre class="hl"># bank.py – Stand nach Abschluss von Baustein 7 (Sequenzdiagramme)
 class Kunde:
     def __init__(self, kundennummer, name, vorname, geburtsdatum):
         self.__kundennummer = kundennummer
@@ -1455,22 +1413,7 @@ class Bank:
         if von is None or nach is None:
             print("Überweisung abgelehnt: Kontonummer unbekannt.")
         else:
-            von.ueberweisen(betrag, nach)
-
-# Testablauf
-bank = Bank("WarnowBank Rostock")
-kunde1 = Kunde(4711, "Lehmann", "Jan", "14.05.1988")
-kunde2 = Kunde(4712, "Schulz", "Anna", "02.11.1995")
-konto1 = Konto(987654321, "1234", kunde1)
-konto2 = Konto(65193275, "0815", kunde2)
-bank.konto_hinzufuegen(konto1)
-bank.konto_hinzufuegen(konto2)
-konto1.einzahlen(2020)
-konto2.einzahlen(340)
-bank.ueberweisen(987654321, 65193275, 120)
-bank.ueberweisen(987654321, 11111111, 50)
-print("Gesamtbestand:", bank.gesamtbestand(), "€")
-konto2.auszug_drucken()</pre></div><h4 style="margin:18px 0 4px">Stand nach Sicherung 8.B (<code>oop_staende/bank_stand_8.py</code>)</h4><div class="codebox"><pre class="hl"># bank.py – Stand nach Sicherung 8.B (Vererbung)
+            von.ueberweisen(betrag, nach)</pre></div><h4 style="margin:18px 0 4px">Stand nach Sicherung 8.B (<code>oop_staende/bank_stand_8.py</code>)</h4><div class="codebox"><pre class="hl"># bank.py – Stand nach Sicherung 8.B (Vererbung)
 class Kunde:
     def __init__(self, kundennummer, name, vorname, geburtsdatum):
         self.__kundennummer = kundennummer
@@ -1649,25 +1592,7 @@ class Bank:
         if von is None or nach is None:
             print("Überweisung abgelehnt: Kontonummer unbekannt.")
         else:
-            von.ueberweisen(betrag, nach)
-
-# Testablauf
-bank = Bank("WarnowBank Rostock")
-kunde1 = Kunde(4711, "Lehmann", "Jan", "14.05.1988")
-kunde2 = Kunde(4712, "Schulz", "Anna", "02.11.1995")
-giro1 = Girokonto(987654321, "1234", kunde1, 4.0)
-spar1 = Sparkonto(30030030, "4711", kunde1, 2.4)
-giro2 = Girokonto(65193275, "0815", kunde2, 4.0)
-bank.konto_hinzufuegen(giro1)
-bank.konto_hinzufuegen(spar1)
-bank.konto_hinzufuegen(giro2)
-giro1.einzahlen(2020)
-giro1.ueberweisen(1000, spar1)
-spar1.abheben(1200)
-spar1.zinsen_gutschreiben()
-giro1.gebuehr_abbuchen()
-print("Gesamtbestand:", bank.gesamtbestand(), "€")
-spar1.auszug_drucken()</pre></div><h4 style="margin:18px 0 4px">LK: Stand nach Sicherung 8.C (<code>oop_staende/bank_stand_8C.py</code>)</h4><div class="codebox"><pre class="hl"># bank.py – Stand nach Sicherung 8.C (LK: Polymorphie)
+            von.ueberweisen(betrag, nach)</pre></div><h4 style="margin:18px 0 4px">LK: Stand nach Sicherung 8.C (<code>oop_staende/bank_stand_8C.py</code>)</h4><div class="codebox"><pre class="hl"># bank.py – Stand nach Sicherung 8.C (LK: Polymorphie)
 class Kunde:
     def __init__(self, kundennummer, name, vorname, geburtsdatum):
         self.__kundennummer = kundennummer
@@ -1876,24 +1801,7 @@ class Bank:
 
     def monatsabschluss(self):
         for konto in self.__konten:
-            konto.monatsabschluss()
-
-# Testablauf
-bank = Bank("WarnowBank Rostock")
-kunde1 = Kunde(4711, "Lehmann", "Jan", "14.05.1988")
-kunde2 = Kunde(4712, "Schulz", "Anna", "02.11.1995")
-giro1 = Girokonto(987654321, "1234", kunde1, 4.0)
-spar1 = Sparkonto(30030030, "4711", kunde1, 2.4)
-konto3 = Konto(65193275, "0815", kunde2)
-bank.konto_hinzufuegen(giro1)
-bank.konto_hinzufuegen(spar1)
-bank.konto_hinzufuegen(konto3)
-giro1.einzahlen(3020)
-giro1.ueberweisen(3000, spar1)
-spar1.abheben(2500)
-spar1.abheben(2000)
-bank.monatsabschluss()
-spar1.auszug_drucken()</pre></div><h4 style="margin:18px 0 4px">Stand nach Sicherung 9.B (<code>oop_staende/bank_stand_9.py</code>)</h4><div class="codebox"><pre class="hl"># bank.py – Stand nach Abschluss von Baustein 9 (Daten dauerhaft speichern)
+            konto.monatsabschluss()</pre></div><h4 style="margin:18px 0 4px">Stand nach Sicherung 9.B (<code>oop_staende/bank_stand_9.py</code>)</h4><div class="codebox"><pre class="hl"># bank.py – Stand nach Abschluss von Baustein 9 (Daten dauerhaft speichern)
 class Kunde:
     def __init__(self, kundennummer, name, vorname, geburtsdatum):
         self.__kundennummer = kundennummer
@@ -2106,29 +2014,7 @@ class Bank:
                     konto.einzahlen(kontostand)
                 elif kontostand &lt; 0:
                     konto.abheben(-kontostand)
-                self.konto_hinzufuegen(konto)
-
-# Testablauf: speichern ...
-bank = Bank("WarnowBank Rostock")
-kunde1 = Kunde(4711, "Lehmann", "Jan", "14.05.1988")
-kunde2 = Kunde(4712, "Schulz", "Anna", "02.11.1995")
-bank.kunde_aufnehmen(kunde1)
-bank.kunde_aufnehmen(kunde2)
-konto1 = Konto(987654321, "1234", kunde1)
-konto2 = Konto(65193275, "0815", kunde2)
-bank.konto_hinzufuegen(konto1)
-bank.konto_hinzufuegen(konto2)
-konto1.einzahlen(2020)
-konto1.ueberweisen(2320, konto2)
-bank.speichern("konten.txt")
-
-# ... und in eine neue Bank wieder laden
-bank2 = Bank("WarnowBank Rostock")
-bank2.kunde_aufnehmen(kunde1)
-bank2.kunde_aufnehmen(kunde2)
-bank2.laden("konten.txt")
-print("Gesamtbestand:", bank2.gesamtbestand(), "€")
-bank2.konto_suchen(987654321).auszug_drucken()</pre></div><h4 style="margin:18px 0 4px">Gerüst für Etappe 10.B (<code>oop_staende/mediathek_geruest.py</code>)</h4><div class="codebox"><pre class="hl"># mediathek.py – Gerüst zu Baustein 10 (Austauschordner)
+                self.konto_hinzufuegen(konto)</pre></div><h4 style="margin:18px 0 4px">Gerüst für Etappe 10.B (<code>oop_staende/mediathek_geruest.py</code>)</h4><div class="codebox"><pre class="hl"># mediathek.py – Gerüst zu Baustein 10 (Austauschordner)
 # Stellen mit TODO ergänzen Sie in den Aufgaben 10.3 bis 10.7.
 class Medium:
     def __init__(self, inventarnummer, titel, jahr, leihfrist, gebuehr_pro_tag):
@@ -2283,27 +2169,7 @@ class Mediathek:
             # TODO Aufgabe 10.5: Ausleihe in beiden Listen eintragen, Medium als ausgeliehen markieren
             print("Ausgeliehen:", medium.info(), "– zurück bis Tag", ausleihe.rueckgabetag())
 
-    # TODO Aufgabe 10.7 (Erweiterung): ausleihe_suchen(inventarnummer) und rueckgabe(inventarnummer, tag)
-
-
-# Testablauf (Tage werden als Tag des Jahres gezählt: 1 bis 365)
-mediathek = Mediathek("Mediathek am Warnowufer")
-mediathek.medium_hinzufuegen(Buch(1001, "Der Schimmelreiter", 1888, "Theodor Storm", 160))
-mediathek.medium_hinzufuegen(Buch(1002, "Python für Einsteiger", 2025, "M. Weber", 412))
-mediathek.medium_hinzufuegen(DVD(2001, "Die Ostsee von oben", 2023, 90, 0))
-# mediathek.medium_hinzufuegen(Hoerbuch(3001, "Der Schimmelreiter", 2019, "Ulrich Noethen", 245))  # nach 10.3
-mediathek.mitglied_aufnehmen(Mitglied(501, "Mia Krüger"))
-mediathek.mitglied_aufnehmen(Mitglied(502, "Paul Brandt"))
-
-# nach 10.4:
-# for medium in mediathek.titel_suchen("schimmel"):
-#     print("Treffer:", medium.info())
-mediathek.ausleihen(1001, 501, 40)
-mediathek.ausleihen(2001, 501, 40)
-mediathek.ausleihen(2001, 502, 41)
-# nach 10.7:
-# mediathek.rueckgabe(2001, 52)
-# mediathek.rueckgabe(1001, 60)</pre></div><h4 style="margin:18px 0 4px">Lösung Etappe 10.B (inkl. 10.7) (<code>oop_staende/mediathek_loesung.py</code>)</h4><div class="codebox"><pre class="hl"># mediathek.py – vollständige Lösung zu Baustein 10 (Grundkurs-Fassung)
+    # TODO Aufgabe 10.7 (Erweiterung): ausleihe_suchen(inventarnummer) und rueckgabe(inventarnummer, tag)</pre></div><h4 style="margin:18px 0 4px">Lösung Etappe 10.B (inkl. 10.7) (<code>oop_staende/mediathek_loesung.py</code>)</h4><div class="codebox"><pre class="hl"># mediathek.py – vollständige Lösung zu Baustein 10 (Grundkurs-Fassung)
 class Medium:
     def __init__(self, inventarnummer, titel, jahr, leihfrist, gebuehr_pro_tag):
         self.__inventarnummer = inventarnummer
@@ -2491,25 +2357,7 @@ class Mediathek:
         ausleihe.get_medium().set_ausgeliehen(False)
         gebuehr = ausleihe.gebuehr(tag)
         print("Zurückgegeben:", ausleihe.get_medium().info(), "– Gebühr:", gebuehr, "€")
-        return gebuehr
-
-
-# Testablauf (Tage werden als Tag des Jahres gezählt: 1 bis 365)
-mediathek = Mediathek("Mediathek am Warnowufer")
-mediathek.medium_hinzufuegen(Buch(1001, "Der Schimmelreiter", 1888, "Theodor Storm", 160))
-mediathek.medium_hinzufuegen(Buch(1002, "Python für Einsteiger", 2025, "M. Weber", 412))
-mediathek.medium_hinzufuegen(DVD(2001, "Die Ostsee von oben", 2023, 90, 0))
-mediathek.medium_hinzufuegen(Hoerbuch(3001, "Der Schimmelreiter", 2019, "Ulrich Noethen", 245))
-mediathek.mitglied_aufnehmen(Mitglied(501, "Mia Krüger"))
-mediathek.mitglied_aufnehmen(Mitglied(502, "Paul Brandt"))
-
-for medium in mediathek.titel_suchen("schimmel"):
-    print("Treffer:", medium.info())
-mediathek.ausleihen(1001, 501, 40)
-mediathek.ausleihen(2001, 501, 40)
-mediathek.ausleihen(2001, 502, 41)
-mediathek.rueckgabe(2001, 52)
-mediathek.rueckgabe(1001, 60)</pre></div><h4 style="margin:18px 0 4px">LK-Projekt: Lösung zu P1 und P2 (<code>oop_staende/mediathek_lk.py</code>)</h4><div class="codebox"><pre class="hl"># mediathek.py – Lösung der Pflichtteile des LK-Projekts (Polymorphie und Mahnliste)
+        return gebuehr</pre></div><h4 style="margin:18px 0 4px">LK-Projekt: Lösung zu P1 und P2 (<code>oop_staende/mediathek_lk.py</code>)</h4><div class="codebox"><pre class="hl"># mediathek.py – Lösung der Pflichtteile des LK-Projekts (Polymorphie und Mahnliste)
 class Medium:
     def __init__(self, inventarnummer, titel, jahr):
         self.__inventarnummer = inventarnummer
@@ -2726,27 +2574,7 @@ class Mediathek:
         ausleihe.get_medium().set_ausgeliehen(False)
         gebuehr = ausleihe.gebuehr(tag)
         print("Zurückgegeben:", ausleihe.get_medium().info(), "– Gebühr:", gebuehr, "€")
-        return gebuehr
-
-
-# Testablauf (Tage werden als Tag des Jahres gezählt: 1 bis 365)
-mediathek = Mediathek("Mediathek am Warnowufer")
-mediathek.medium_hinzufuegen(Buch(1001, "Der Schimmelreiter", 1888, "Theodor Storm", 160))
-mediathek.medium_hinzufuegen(Buch(1002, "Python für Einsteiger", 2025, "M. Weber", 412))
-mediathek.medium_hinzufuegen(DVD(2001, "Die Ostsee von oben", 2023, 90, 0))
-mediathek.medium_hinzufuegen(Hoerbuch(3001, "Der Schimmelreiter", 2019, "Ulrich Noethen", 245))
-mediathek.mitglied_aufnehmen(Mitglied(501, "Mia Krüger"))
-mediathek.mitglied_aufnehmen(Mitglied(502, "Paul Brandt"))
-
-for medium in mediathek.titel_suchen("schimmel"):
-    print("Treffer:", medium.info())
-mediathek.ausleihen(1001, 501, 40)
-mediathek.ausleihen(2001, 501, 40)
-mediathek.ausleihen(2001, 502, 41)
-mediathek.ausleihen(3001, 502, 45)
-mediathek.mahnliste(75)
-mediathek.rueckgabe(2001, 52)
-mediathek.rueckgabe(1001, 60)</pre></div></section>
+        return gebuehr</pre></div></section>
 </main>
 </div>
 <script>

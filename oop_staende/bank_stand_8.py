@@ -178,21 +178,3 @@ class Bank:
             print("Überweisung abgelehnt: Kontonummer unbekannt.")
         else:
             von.ueberweisen(betrag, nach)
-
-# Testablauf
-bank = Bank("WarnowBank Rostock")
-kunde1 = Kunde(4711, "Lehmann", "Jan", "14.05.1988")
-kunde2 = Kunde(4712, "Schulz", "Anna", "02.11.1995")
-giro1 = Girokonto(987654321, "1234", kunde1, 4.0)
-spar1 = Sparkonto(30030030, "4711", kunde1, 2.4)
-giro2 = Girokonto(65193275, "0815", kunde2, 4.0)
-bank.konto_hinzufuegen(giro1)
-bank.konto_hinzufuegen(spar1)
-bank.konto_hinzufuegen(giro2)
-giro1.einzahlen(2020)
-giro1.ueberweisen(1000, spar1)
-spar1.abheben(1200)
-spar1.zinsen_gutschreiben()
-giro1.gebuehr_abbuchen()
-print("Gesamtbestand:", bank.gesamtbestand(), "€")
-spar1.auszug_drucken()

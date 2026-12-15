@@ -212,25 +212,3 @@ class Bank:
                 elif kontostand < 0:
                     konto.abheben(-kontostand)
                 self.konto_hinzufuegen(konto)
-
-# Testablauf: speichern ...
-bank = Bank("WarnowBank Rostock")
-kunde1 = Kunde(4711, "Lehmann", "Jan", "14.05.1988")
-kunde2 = Kunde(4712, "Schulz", "Anna", "02.11.1995")
-bank.kunde_aufnehmen(kunde1)
-bank.kunde_aufnehmen(kunde2)
-konto1 = Konto(987654321, "1234", kunde1)
-konto2 = Konto(65193275, "0815", kunde2)
-bank.konto_hinzufuegen(konto1)
-bank.konto_hinzufuegen(konto2)
-konto1.einzahlen(2020)
-konto1.ueberweisen(2320, konto2)
-bank.speichern("konten.txt")
-
-# ... und in eine neue Bank wieder laden
-bank2 = Bank("WarnowBank Rostock")
-bank2.kunde_aufnehmen(kunde1)
-bank2.kunde_aufnehmen(kunde2)
-bank2.laden("konten.txt")
-print("Gesamtbestand:", bank2.gesamtbestand(), "€")
-bank2.konto_suchen(987654321).auszug_drucken()

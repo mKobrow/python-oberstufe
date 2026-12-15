@@ -187,21 +187,3 @@ class Mediathek:
         gebuehr = ausleihe.gebuehr(tag)
         print("Zurückgegeben:", ausleihe.get_medium().info(), "– Gebühr:", gebuehr, "€")
         return gebuehr
-
-
-# Testablauf (Tage werden als Tag des Jahres gezählt: 1 bis 365)
-mediathek = Mediathek("Mediathek am Warnowufer")
-mediathek.medium_hinzufuegen(Buch(1001, "Der Schimmelreiter", 1888, "Theodor Storm", 160))
-mediathek.medium_hinzufuegen(Buch(1002, "Python für Einsteiger", 2025, "M. Weber", 412))
-mediathek.medium_hinzufuegen(DVD(2001, "Die Ostsee von oben", 2023, 90, 0))
-mediathek.medium_hinzufuegen(Hoerbuch(3001, "Der Schimmelreiter", 2019, "Ulrich Noethen", 245))
-mediathek.mitglied_aufnehmen(Mitglied(501, "Mia Krüger"))
-mediathek.mitglied_aufnehmen(Mitglied(502, "Paul Brandt"))
-
-for medium in mediathek.titel_suchen("schimmel"):
-    print("Treffer:", medium.info())
-mediathek.ausleihen(1001, 501, 40)
-mediathek.ausleihen(2001, 501, 40)
-mediathek.ausleihen(2001, 502, 41)
-mediathek.rueckgabe(2001, 52)
-mediathek.rueckgabe(1001, 60)

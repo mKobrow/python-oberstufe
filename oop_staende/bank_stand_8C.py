@@ -208,20 +208,3 @@ class Bank:
     def monatsabschluss(self):
         for konto in self.__konten:
             konto.monatsabschluss()
-
-# Testablauf
-bank = Bank("WarnowBank Rostock")
-kunde1 = Kunde(4711, "Lehmann", "Jan", "14.05.1988")
-kunde2 = Kunde(4712, "Schulz", "Anna", "02.11.1995")
-giro1 = Girokonto(987654321, "1234", kunde1, 4.0)
-spar1 = Sparkonto(30030030, "4711", kunde1, 2.4)
-konto3 = Konto(65193275, "0815", kunde2)
-bank.konto_hinzufuegen(giro1)
-bank.konto_hinzufuegen(spar1)
-bank.konto_hinzufuegen(konto3)
-giro1.einzahlen(3020)
-giro1.ueberweisen(3000, spar1)
-spar1.abheben(2500)
-spar1.abheben(2000)
-bank.monatsabschluss()
-spar1.auszug_drucken()

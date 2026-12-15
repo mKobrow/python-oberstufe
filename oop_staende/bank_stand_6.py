@@ -143,21 +143,3 @@ class Bank:
             if konto.get_inhaber() is kunde:
                 ergebnis.append(konto)
         return ergebnis
-
-
-# Testablauf
-bank = Bank("WarnowBank Rostock")
-kunde1 = Kunde(4711, "Lehmann", "Jan", "14.05.1988")
-kunde2 = Kunde(4712, "Schulz", "Anna", "02.11.1995")
-konto1 = Konto(987654321, "1234", kunde1)
-konto2 = Konto(65193275, "0815", kunde2)
-konto3 = Konto(30030030, "4711", kunde1)
-bank.konto_hinzufuegen(konto1)
-bank.konto_hinzufuegen(konto2)
-bank.konto_hinzufuegen(konto3)
-konto1.einzahlen(2020)
-konto2.einzahlen(340)
-konto1.ueberweisen(120, konto2)
-print("Anzahl Konten:", bank.anzahl_konten())
-print("Gesamtbestand:", bank.gesamtbestand(), "€")
-bank.konto_suchen(65193275).auszug_drucken()
